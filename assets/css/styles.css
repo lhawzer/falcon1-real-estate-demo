@@ -209,3 +209,24 @@ dialog .form{box-shadow:none;border-radius:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
 [hidden]{display:none!important}
+
+/* ===== Hero effects: shining emblem + color-shifting heading ===== */
+.hero-media{position:relative;border-radius:24px;overflow:hidden;transform:rotate(2deg);box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 0 rgba(120,170,255,0);animation:heroFloat 6s ease-in-out infinite,heroGlow 4s ease-in-out infinite}
+.hero-media .hero-logo{border-radius:0;box-shadow:none;transform:none;width:100%}
+.hero-media::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-75%;width:50%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 80%,transparent 100%);transform:skewX(-20deg);animation:heroShine 4s ease-in-out infinite;pointer-events:none;z-index:2;mix-blend-mode:screen}
+.hero-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);pointer-events:none;z-index:3}
+.hero-sparkle{position:absolute;width:10px;height:10px;z-index:4;pointer-events:none;background:radial-gradient(circle,#fff 0 30%,rgba(255,255,255,0) 70%);border-radius:50%;opacity:0;animation:heroSparkle 3s ease-in-out infinite}
+.hero-sparkle.s1{top:18%;left:22%}
+.hero-sparkle.s2{top:30%;right:16%;animation-delay:1s}
+.hero-sparkle.s3{bottom:22%;left:48%;animation-delay:2s}
+@keyframes heroShine{0%{left:-75%}55%,100%{left:130%}}
+@keyframes heroFloat{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-10px)}}
+@keyframes heroGlow{0%,100%{box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 0 rgba(120,170,255,0)}50%{box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 45px rgba(120,170,255,.55)}}
+@keyframes heroSparkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.6)}}
+
+.hero h1{background:linear-gradient(90deg,#ffffff 0%,#7fb5ff 25%,#ffffff 50%,#c9d3e3 75%,#ffffff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff;animation:heroText 8s linear infinite}
+.hero h1 span{background:linear-gradient(90deg,#f2b33d 0%,#ffe08a 25%,#ff9f1c 50%,#ffe08a 75%,#f2b33d 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:heroText 5s linear infinite}
+@keyframes heroText{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+
+@media (max-width:900px){.hero-media{max-width:360px;margin:0 auto;transform:none;animation:heroGlow 4s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.hero-media,.hero-media::before,.hero-sparkle,.hero h1,.hero h1 span{animation:none!important}.hero-media::before,.hero-sparkle{display:none}}
